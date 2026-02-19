@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>InvestEd – Learning Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* CARD HOVER */
+    .card {
+      transition: all 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 25px 35px rgba(0,0,0,0.15);
+    }
+
+    /* BUTTON */
+    .btn {
+      padding: 0.6rem 1.4rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      border: 1px solid #d1d5db;
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      background: #16a34a;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    /* REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* NAV HIGHLIGHT */
+    .nav-link {
+      position: relative;
+      font-weight: 500;
+      color: #4b5563;
+      transition: color 0.3s ease;
+    }
+    .nav-link:hover {
+      color: #16a34a;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0%;
+      height: 2px;
+      background: #16a34a;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    .nav-link.active {
+      color: #16a34a;
+      font-weight: 600;
+    }
+
+    .profile-btn-pop {
+      animation: profileBtnPop 0.22s ease;
+    }
+
+    .profile-dropdown {
+      transform-origin: top left;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.96);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .profile-dropdown.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @keyframes profileBtnPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(0.9); }
+      100% { transform: scale(1); }
+    }
+
+    .chat-float {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .chat-float::after {
+      content: "";
+      position: absolute;
+      top: 0.35rem;
+      right: 0.35rem;
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 9999px;
+      background: #ef4444;
+      opacity: 0;
+      transform: scale(0.6);
+    }
+
+    .chat-float:hover {
+      animation: chatHoverWait 1s ease-in-out infinite;
+      box-shadow: 0 0 0 8px rgba(34, 197, 94, 0.12), 0 12px 25px rgba(0, 0, 0, 0.18);
+    }
+
+    .chat-float:hover::after {
+      opacity: 1;
+      animation: chatDotPing 0.9s ease-in-out infinite;
+    }
+
+    @keyframes chatHoverWait {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.08) translateY(-2px); }
+    }
+
+    @keyframes chatDotPing {
+      0%, 100% { transform: scale(0.6); opacity: 0.55; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    .chat-click-pop {
+      animation: chatClickPop 0.22s ease;
+    }
+
+    @keyframes chatClickPop {
+      0% { transform: scale(1); }
+      50% { transform: scale(0.86); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
+
+<!-- ================= NAVBAR ================= -->
+<header class="fixed top-0 w-full bg-white/80 backdrop-blur border-b z-40">
+  <div id="profileMenuContainer" class="fixed top-3 left-3 z-[60]">
+    <button id="profileBtn" type="button"
+      class="h-10 w-10 rounded-full border border-gray-300 bg-white text-gray-700 hover:border-green-600 hover:text-green-600 transition flex items-center justify-center"
+      aria-label="Open profile menu">
+      <i data-lucide="user-circle-2" class="w-6 h-6"></i>
+    </button>
+
+    <div id="profileDropdown" class="profile-dropdown hidden absolute left-0 mt-3 w-64 bg-white border border-gray-200 rounded-xl shadow-xl p-4">
+      <p class="text-sm text-gray-500">Profile</p>
+      <p class="font-semibold text-gray-900 mt-1">Shean User</p>
+      <p class="text-sm text-gray-600">shean@example.com</p>
+      <div class="h-px bg-gray-200 my-3"></div>
+      <p class="text-sm text-gray-700">Account Type: Student</p>
+      <p class="text-sm text-gray-700">Status: Active</p>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 h-16 flex justify-between items-center">
+    <div class="flex items-center gap-2">
+      <img src="assets/logo.png" class="w-10 h-10 object-contain" />
+      <span class="font-bold text-xl">InvestEd</span>
+    </div>
+
+    <nav class="hidden md:flex gap-8 font-medium text-gray-600">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="goals.html" class="nav-link">My Goals</a>
+      <a href="budget.html" class="nav-link">Budget Tracker</a>
+      <a href="learning.html" class="nav-link active">Learning Hub</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= MAIN ================= -->
+<main class="flex-grow">
+<section class="pt-32 pb-20 reveal">
+  <div class="max-w-7xl mx-auto px-4">
+
+    <!-- HEADER -->
+    <div class="mb-12">
+      <h1 class="text-4xl font-bold mb-2">Learning Hub 📘</h1>
+      <p class="text-gray-600">
+        Build smart financial habits through guided lessons
+      </p>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="bg-white p-8 rounded-2xl shadow mb-16 card">
+      <h3 class="font-semibold mb-4">Overall Progress</h3>
+      <div class="w-full bg-gray-200 h-4 rounded-full mb-2">
+        <div class="bg-green-600 h-4 rounded-full" style="width: 65%"></div>
+      </div>
+      <p class="text-sm text-gray-600">65% Completed</p>
+    </div>
+
+    <!-- COURSES -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <div class="card bg-white p-8 rounded-2xl shadow">
+        <h3 class="font-semibold mb-2">💰 Saving Basics</h3>
+        <p class="text-gray-600 mb-4">
+          Learn how to manage allowances and start saving early.
+        </p>
+        <div class="w-full bg-gray-200 h-3 rounded-full mb-4">
+          <div class="bg-green-600 h-3 rounded-full" style="width: 100%"></div>
+        </div>
+        <span class="text-green-600 font-semibold">Completed</span>
+      </div>
+
+      <div class="card bg-white p-8 rounded-2xl shadow">
+        <h3 class="font-semibold mb-2">📊 Budgeting 101</h3>
+        <p class="text-gray-600 mb-4">
+          Track your spending and plan your monthly budget.
+        </p>
+        <div class="w-full bg-gray-200 h-3 rounded-full mb-4">
+          <div class="bg-blue-600 h-3 rounded-full" style="width: 60%"></div>
+        </div>
+        <span class="text-blue-600 font-semibold">In Progress</span>
+      </div>
+
+      <div class="card bg-white p-8 rounded-2xl shadow">
+        <h3 class="font-semibold mb-2">📈 Investing Basics</h3>
+        <p class="text-gray-600 mb-4">
+          Understand how investments grow over time.
+        </p>
+        <div class="w-full bg-gray-200 h-3 rounded-full mb-4">
+          <div class="bg-gray-400 h-3 rounded-full" style="width: 0%"></div>
+        </div>
+        <span class="text-gray-500 font-semibold">Locked</span>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-gray-900 text-gray-400 py-10 text-center">
+  <p>© 2025 InvestEd. All rights reserved.</p>
+</footer>
+
+<!-- ================= AI CHATBOT ================= -->
+
+<button id="chatToggle"
+  class="chat-float fixed top-3 right-4 h-12 w-12 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 transition z-50 flex items-center justify-center"
+  aria-label="Open AI chat">
+  <i data-lucide="message-circle" class="w-7 h-7"></i>
+</button>
+
+<div id="chatBox"
+  class="fixed top-20 right-4 w-[min(92vw,420px)] bg-white rounded-2xl shadow-xl hidden flex flex-col z-50">
+
+  <div class="bg-green-600 text-white p-4 rounded-t-2xl flex justify-between items-center">
+    <span class="font-semibold">Invest 💡</span>
+    <button id="closeChat" class="text-xl">&times;</button>
+  </div>
+
+  <div id="chatMessages" class="p-3 h-64 overflow-y-auto text-sm space-y-2">
+    <div class="bg-gray-100 p-2 rounded-lg">
+      Hi! I help students with budgeting, saving, and smart money habits 💸
+    </div>
+  </div>
+
+  <div class="p-3 border-t flex gap-2">
+    <input id="chatInput" type="text"
+      placeholder="Ask about saving money..."
+      class="flex-1 border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500">
+    <button id="sendChat"
+      class="bg-green-600 text-white px-3 rounded-lg hover:bg-green-700">
+      Send
+    </button>
+  </div>
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+  lucide.createIcons();
+
+  const reveals = document.querySelectorAll(".reveal");
+  function revealNow() {
+    reveals.forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+        el.classList.add("active");
+      }
+    });
+  }
+  revealNow();
+  window.addEventListener("scroll", revealNow);
+  // Profile dropdown
+  const profileBtn = document.getElementById("profileBtn");
+  const profileDropdown = document.getElementById("profileDropdown");
+  const profileMenuContainer = document.getElementById("profileMenuContainer");
+
+  if (profileBtn && profileDropdown && profileMenuContainer) {
+    let isProfileOpen = false;
+    let hideDropdownTimeout;
+
+    function openProfileDropdown() {
+      clearTimeout(hideDropdownTimeout);
+      profileDropdown.classList.remove("hidden");
+      requestAnimationFrame(() => profileDropdown.classList.add("open"));
+      isProfileOpen = true;
+    }
+
+    function closeProfileDropdown() {
+      profileDropdown.classList.remove("open");
+      isProfileOpen = false;
+      clearTimeout(hideDropdownTimeout);
+      hideDropdownTimeout = setTimeout(() => {
+        if (!isProfileOpen) profileDropdown.classList.add("hidden");
+      }, 180);
+    }
+
+    profileBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      profileBtn.classList.remove("profile-btn-pop");
+      requestAnimationFrame(() => profileBtn.classList.add("profile-btn-pop"));
+      if (isProfileOpen) closeProfileDropdown();
+      else openProfileDropdown();
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!profileMenuContainer.contains(event.target)) {
+        closeProfileDropdown();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeProfileDropdown();
+      }
+    });
+  }
+
+
+  // Chatbot logic
+  const chatToggle = document.getElementById("chatToggle");
+  const chatBox = document.getElementById("chatBox");
+  const closeChat = document.getElementById("closeChat");
+  const sendChat = document.getElementById("sendChat");
+  const chatInput = document.getElementById("chatInput");
+  const chatMessages = document.getElementById("chatMessages");
+
+  if (chatToggle && chatBox && closeChat && sendChat && chatInput && chatMessages) {
+    chatToggle.addEventListener("click", () => {
+      chatToggle.classList.remove("chat-click-pop");
+      requestAnimationFrame(() => chatToggle.classList.add("chat-click-pop"));
+    });
+
+    chatToggle.onclick = () => chatBox.classList.toggle("hidden");
+    closeChat.onclick = () => chatBox.classList.add("hidden");
+
+    sendChat.onclick = sendMessage;
+    chatInput.addEventListener("keypress", e => {
+      if (e.key === "Enter") sendMessage();
+    });
+  }
+
+  function sendMessage() {
+    const msg = chatInput.value.trim();
+    if (!msg) return;
+
+    addMessage(msg, true);
+    chatInput.value = "";
+
+    setTimeout(() => {
+      addMessage(getReply(msg), false);
+    }, 600);
+  }
+
+  function addMessage(text, isUser) {
+    const div = document.createElement("div");
+    div.className = isUser
+      ? "bg-green-100 p-2 rounded-lg text-right"
+      : "bg-gray-100 p-2 rounded-lg";
+    div.textContent = text;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function getReply(msg) {
+    msg = msg.toLowerCase();
+    if (msg.includes("save")) return "Try saving at least ₱20–₱50 daily. Small habits add up fast!";
+    if (msg.includes("budget")) return "Use the 50-30-20 rule: needs, wants, and savings.";
+    if (msg.includes("student")) return "As a student, prioritize needs and always use student discounts.";
+    if (msg.includes("invest")) return "Start learning first—avoid risky investments with school money.";
+    return "I can help with budgeting, saving, and student money tips 😊";
+  }
+</script>
+
+</body>
+</html>
+
+
+
+

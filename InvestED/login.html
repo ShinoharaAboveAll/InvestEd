@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>InvestEd – Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- ===== GLOBAL EFFECT SYSTEM ===== -->
+  <style>
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    .btn-primary {
+      background: #16a34a;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #15803d;
+      transform: scale(1.05);
+      box-shadow: 0 20px 25px rgba(0,0,0,0.2);
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, #34d399, #10b981);
+      opacity: 0;
+      filter: blur(24px);
+      transition: opacity 0.3s ease;
+      z-index: 0;
+    }
+
+    .btn-primary:hover::after {
+      opacity: 1;
+    }
+
+    .btn-outline {
+      border: 1px solid #d1d5db;
+      background: transparent;
+      color: #111827;
+    }
+
+    .btn-outline:hover {
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .btn-outline::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #16a34a;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      z-index: 0;
+    }
+
+    .btn-outline:hover::after {
+      transform: translateX(0);
+    }
+
+    .btn span {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ---------- CARD ---------- */
+   .card {
+  transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 25px 35px rgba(0,0,0,0.15);
+}
+
+
+    /* ---------- INPUT ---------- */
+    .input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid #d1d5db;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .input:focus {
+      border-color: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22,163,74,0.2);
+    }
+
+    .input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #d1d5db;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover highlight */
+.input:hover {
+  border-color: #16a34a;
+}
+
+/* Focus highlight (when clicking/typing) */
+.input:focus {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22,163,74,0.25);
+}
+
+.input:hover {
+  border-color: #16a34a;
+  background-color: #f0fdf4;
+}
+
+  </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 flex items-center justify-center px-4">
+
+<!-- ================= LOGIN CARD ================= -->
+<div class="card bg-white w-full max-w-md p-8 rounded-2xl shadow-xl">
+
+  <!-- LOGO IMAGE -->
+  <div class="flex justify-center mb-6">
+    <img
+      src="assets/logo.png"
+      alt="InvestEd Logo"
+      class="w-30 h-28 object-contain"
+    />
+  </div>
+
+  <h1 class="text-3xl font-bold text-center mb-2">Welcome Back</h1>
+  <p class="text-gray-600 text-center mb-8">
+    Log in to continue investing
+  </p>
+
+  <!-- LOGIN FORM -->
+  <form id="loginForm" class="space-y-5">
+    <div>
+      <label class="block text-sm mb-1">Email/Username</label>
+      <input id="loginEmail" name="email" type="email" class="input" placeholder="Email/Username" autocomplete="email" required />
+    </div>
+
+    <div>
+      <label class="block text-sm mb-1">Password</label>
+      <input id="loginPassword" name="password" type="password" class="input" placeholder="••••••••" autocomplete="current-password" required />
+    </div>
+
+    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 text-sm">
+      <label class="flex items-center gap-2">
+        <input type="checkbox" class="accent-green-600">
+        Remember me
+      </label>
+      <a href="setpassword.html" class="text-green-600 hover:underline">Forgot password?</a>
+    </div>
+
+    <p id="loginMessage" class="hidden text-sm rounded-md px-3 py-2"></p>
+
+    <button type="submit" class="btn btn-primary w-full">
+      <span>Log In</span>
+    </button>
+  </form>
+
+  <!-- DIVIDER -->
+  <div class="my-6 flex items-center gap-4">
+    <div class="h-px bg-gray-200 flex-1"></div>
+    <span class="text-gray-400 text-sm">OR</span>
+    <div class="h-px bg-gray-200 flex-1"></div>
+  </div>
+
+  <!-- GOOGLE LOGIN -->
+  <button
+  class="btn btn-outline w-full flex items-center justify-center gap-3"
+>
+  <i data-lucide="chrome" class="w-5 h-5"></i>
+  <span>Continue with Google</span>
+</button>
+
+
+  <!-- SIGN UP -->
+  <p class="text-center text-sm text-gray-600 mt-6">
+    Don’t have an account?
+    <a href="sign up.html" class="text-green-600 font-semibold hover:underline">
+      Sign up
+    </a>
+  </p>
+</div>
+
+<script>
+  lucide.createIcons();
+
+  const loginForm = document.getElementById("loginForm");
+  const loginEmail = document.getElementById("loginEmail");
+  const loginPassword = document.getElementById("loginPassword");
+  const loginMessage = document.getElementById("loginMessage");
+
+  const lastSignupEmail = localStorage.getItem("investedLastSignupEmail");
+  if (lastSignupEmail && loginEmail) {
+    loginEmail.value = lastSignupEmail;
+  }
+
+  function showLoginMessage(text, isError) {
+    loginMessage.textContent = text;
+    loginMessage.classList.remove("hidden", "bg-red-50", "text-red-700", "bg-green-50", "text-green-700");
+    loginMessage.classList.add(isError ? "bg-red-50" : "bg-green-50");
+    loginMessage.classList.add(isError ? "text-red-700" : "text-green-700");
+  }
+
+  loginForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const storedUserRaw = localStorage.getItem("investedUser");
+    if (!storedUserRaw) {
+      showLoginMessage("No account found. Please sign up first.", true);
+      return;
+    }
+
+    const storedUser = JSON.parse(storedUserRaw);
+    const email = loginEmail.value.trim().toLowerCase();
+    const password = loginPassword.value;
+
+    if (storedUser.email === email && storedUser.password === password) {
+      localStorage.setItem("investedSession", "active");
+      showLoginMessage("Login successful. Redirecting...", false);
+      setTimeout(() => {
+        window.location.href = "dashboard.html";
+      }, 500);
+      return;
+    }
+
+    showLoginMessage("Invalid email or password.", true);
+  });
+</script>
+</body>
+</html>
+
+
+

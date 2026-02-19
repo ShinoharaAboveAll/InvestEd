@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>InvestEd – Student Investing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- ===== GLOBAL EFFECT SYSTEM ===== -->
+  <style>
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    .btn-primary {
+      background: #16a34a;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #15803d;
+      transform: scale(1.05);
+      box-shadow: 0 20px 25px rgba(0,0,0,0.2);
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, #34d399, #10b981);
+      opacity: 0;
+      filter: blur(24px);
+      transition: opacity 0.3s ease;
+      z-index: 0;
+    }
+
+    .btn-primary:hover::after {
+      opacity: 1;
+    }
+
+    .btn-outline {
+      border: 1px solid #d1d5db;
+      background: transparent;
+      color: #111827;
+    }
+
+    .btn-outline:hover {
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .btn-outline::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #16a34a;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      z-index: 0;
+    }
+
+    .btn-outline:hover::after {
+      transform: translateX(0);
+    }
+
+    .btn span {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ---------- CARDS ---------- */
+    .card {
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 25px 35px rgba(0,0,0,0.15);
+    }
+
+    /* ---------- SCROLL ANIMATION ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-900">
+
+<!-- ================= HEADER ================= -->
+<header class="fixed top-0 w-full bg-white/80 backdrop-blur border-b z-50">
+  <div class="max-w-7xl mx-auto px-4 h-16 flex justify-between items-center">
+    <div class="flex items-center gap-2">
+      <div class="flex justify-center mb-1">
+    <img
+      src="assets/logo.png"
+      alt="InvestEd Logo"
+      class="w-16  h-20 object-contain"
+    />
+  </div>
+      <span class="font-bold text-xl">InvestEd</span>
+    </div>
+
+    <nav class="hidden md:flex gap-8 text-gray-600">
+      <a href="#features">Features</a>
+      <a href="#payment-options">Advice</a>
+      <a href="learning.html">Learn</a>
+      <a href="#contacts">Contact Us</a>
+      <a href="login.html">Login</a>
+    </nav>
+
+    <button id="menuBtn" class="md:hidden btn btn-outline">
+      <span><i data-lucide="menu"></i></span>
+    </button>
+  </div>
+
+  <div id="mobileMenu" class="hidden md:hidden px-4 py-4 space-y-3 border-t">
+    <a href="#features" class="btn btn-outline w-full block text-center"><span>Features</span></a>
+    <a href="#payment-options" class="btn btn-outline w-full block text-center"><span>Advice</span></a>
+    <a href="learning.html" class="btn btn-outline w-full block text-center"><span>Learn</span></a>
+    <a href="#contacts" class="btn btn-outline w-full block text-center"><span>Contact Us</span></a>
+    <a href="login.html" class="btn btn-outline w-full block text-center"><span>Login</span></a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="pt-32 pb-20 text-center px-4 reveal">
+  <div class="max-w-3xl mx-auto">
+    <span class="inline-block bg-green-50 text-green-700 px-4 py-2 rounded-full mb-6">
+      Built for students
+    </span>
+
+    <h1 class="text-5xl md:text-6xl font-bold mb-6">
+      Start Investing While You’re Still in School
+    </h1>
+
+    <p class="text-xl text-gray-600 mb-8">
+      Learn investing early. Start with just ₱20.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <button class="btn btn-primary"><span>Start with ₱20</span></button>
+      <button class="btn btn-outline"><span>Download App</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features" class="py-20 bg-gray-50 reveal">
+  <div class="max-w-7xl mx-auto px-4 text-center">
+    <h2 class="text-4xl mb-4">Why students choose us</h2>
+    <p class="text-gray-600 mb-12">Designed for student budgets</p>
+
+    <div class="grid md:grid-cols-4 gap-6">
+      <div class="bg-white p-6 rounded-xl shadow card">Start with ₱20</div>
+      <div class="bg-white p-6 rounded-xl shadow card">Learn as you invest</div>
+      <div class="bg-white p-6 rounded-xl shadow card">Smart portfolios</div>
+      <div class="bg-white p-6 rounded-xl shadow card">Auto-save investing</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAYMENT OPTIONS ================= -->
+<section id="payment-options" class="py-20 bg-white reveal">
+  <div class="max-w-7xl mx-auto px-4 text-center">
+
+    <!-- TITLE -->
+    <h2 class="text-4xl font-semibold mb-4">
+      Pay with peace of mind
+    </h2>
+    <p class="text-gray-600 mb-12">
+      Experience complete security and ease with our multiple payment options
+    </p>
+
+    <!-- CENTERED CARDS -->
+    <div class="flex justify-center">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl w-full">
+
+        <!-- Online Payment -->
+        <div class="bg-white p-8 rounded-xl shadow card text-center">
+          <div class="mb-6 text-green-600 flex justify-center">
+            <i data-lucide="laptop" class="w-10 h-10"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Online Payment</h3>
+          <p class="text-gray-600 mb-4">
+            Make payments wherever, whenever with complete security and convenience.
+          </p>
+          <a href="#" class="text-green-600 font-semibold inline-flex items-center justify-center gap-2">
+            About Online Payment
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Bank Bills Payment -->
+        <div class="bg-white p-8 rounded-xl shadow card text-center">
+          <div class="mb-6 text-green-600 flex justify-center">
+            <i data-lucide="file-text" class="w-10 h-10"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Bank Bills Payment</h3>
+          <p class="text-gray-600 mb-4">
+            Settle your InvestEd payments quickly through your preferred bank’s bills payment feature.
+          </p>
+          <a href="#" class="text-green-600 font-semibold inline-flex items-center justify-center gap-2">
+            About Bank Bills Payment
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="py-20 bg-gradient-to-br from-blue-600 to-purple-700 text-white text-center reveal">
+  <h2 class="text-4xl mb-4">Start Investing Today</h2>
+  <p class="mb-8">No fees. No minimums.</p>
+  <button class="btn btn-outline bg-white text-blue-600">
+    <span>Download App</span>
+  </button>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contacts" class="bg-gray-900 text-gray-400 py-12 text-center reveal">
+  <p>© 2025 InvestEd. All rights reserved.</p>
+</footer>
+
+<!-- ================= SCRIPTS ================= -->
+<script>
+  // Mobile menu
+  const menuBtn = document.getElementById("menuBtn");
+  const mobileMenu = document.getElementById("mobileMenu");
+  menuBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden");
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll(".reveal");
+  window.addEventListener("scroll", () => {
+    reveals.forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      if (top < window.innerHeight - 100) {
+        el.classList.add("active");
+      }
+    });
+  });
+</script>
+
+<script>lucide.createIcons()</script>
+</body>
+</html>
+
+
